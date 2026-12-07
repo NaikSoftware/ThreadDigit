@@ -1,0 +1,14 @@
+# local env and caches
+.venv/
+__pycache__/
+# generated experiment output (~900 MB): regenerate with generate.py / gallery.py
+out/**
+!out/**/
+!out/**/NOTES*.md
+approaches/*/*.png
+approaches/*/*.svg
+approaches/*/*.json
+approaches/*/*.log
+approaches/*/*/
+# third-party reference screenshots, licence unknown
+reference/
