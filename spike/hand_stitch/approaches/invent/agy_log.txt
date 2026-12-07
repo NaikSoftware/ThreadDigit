@@ -1,0 +1,68 @@
+AGY_USAGE {"status": "SUCCESS", "error": "", "usage": {"input": 612672, "output": 323678, "thinking": 96171, "cache_read": 31831648, "total": 936350}, "conversation_id": "b9ad4608-e2d5-40a6-beb1-32ae93c8aa71", "model": "Gemini 4 Neon (High)", "tier": "", "duration_seconds": 4535.354012445, "num_turns": 1}
+agy-delegate: note: output is 9951 chars (> 8000) — that looks like a raw dump, not a digest. Don't ingest this into the conductor's context: re-run with --digest, or have agy summarize it first. (plugin option digest_warn_chars tunes this; 0 disables.)
+Waiting for the optical mixing benchmark on `macaw` to finish.
+Implemented v1 of [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) and started `eval_fidelity.py` on `cat_vibrissae,man,macaw,shapes`. Waiting for the run to finish so I can inspect the scores and renders.
+Updated [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) to v2 (two-level ribbon-forest merging, low-contrast speck cleanup, scattered-first sewing order, and chroma-aware detail colours) and started `eval_fidelity.py`. Waiting for results.
+Fixed the empty-slice bug in `decompose_2thread` and re-ran `eval_fidelity.py` on v2. Waiting for completion.
+Updated [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) to v3 (Boustrophedon-Euler ribbon forest with exact-polyline underpath, dark-to-light order, lean palette, and top-layer speck pruning) and started `eval_fidelity.py`. Waiting for completion.
+Updated [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) to v4 (strand-level flow-weighted MST + Eulerian tour to avoid giant-ribbon doubling, cleaner gamut-aware palette, and whisker root chaining) and started `eval_fidelity.py`. Waiting for results.
+Updated [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) to v5 (zero-doubling Flow-Conforming Boustrophedon Wavefront ribbons + strict top-2 optical mixing + asymmetric gamut anchors) and started `eval_fidelity.py`. Waiting for results.
+
+Updated [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) to v6 (fixed wavefront overhang clipping, tightened solid-core coverage to eliminate fabric slits, restored bright muzzle/cheek anchors, added invisible own-ribbon travel) and started `eval_fidelity.py`. Waiting for results.
+
+Applied v7 fixes to [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) (calibrated translucent shading pitch to eliminate the +4.5–7.5 L brightness bias, fixed wavefront pixel-collision bug, and added closed own-ribbon routing) and started `eval_fidelity.py`. Waiting for results.
+
+Applied v8 trim-reduction fixes to [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) (hidden-travel slit tolerance, 3.4 mm in-mask short-connector rule, and orphan low-contrast shard pruning) and started `eval_fidelity.py`. Waiting for results.
+
+Updated [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) to v9 (hybrid `cover + own` routing with honest per-segment tagging, contrast-scaled tone-blend connectors, and micro-shard pruning) and started `eval_fidelity.py`. Waiting for results.
+
+Applied v10 fixes to [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) (added subject-mask barrier and area-preserving downsampling in `stack_aware_travel`, plus tighter off-flow connector caps) and started `eval_fidelity.py`. Waiting for results.
+
+Applied the `mask_ok = mask10 | cover | own` fix (v11) to [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) and started `eval_fidelity.py`. Waiting for results.
+
+Rendered 3D realistic previews for `cat_vibrissae`, `macaw`, and `man` and inspected them:
+- [macaw_3d.png](file://spike/hand_stitch/approaches/invent/out/macaw_3d.png) reads strongly as hand-stitched directional thread painting.
+- [cat_vibrissae_3d.png](file://spike/hand_stitch/approaches/invent/out/cat_vibrissae_3d.png) and [man_3d.png](file://spike/hand_stitch/approaches/invent/out/man_3d.png) show clean directional flow underneath, but reveal angular 45°/90° grid kinks on visible top-layer `own_conn`/`support_conn` paths from `route_through_array`.
+
+Waiting for the 4-image generalization run (`rose,husky,sunflower,illustration`) to finish before smoothing and tightening those top-layer connectors.
+Generalization across 4 unseen gallery images (`rose`, `husky`, `sunflower`, `illustration`) passed cleanly with `stack_p99 = 5–7` and `detail_corr = 0.87–0.92` (including the husky's blue irises and rose water droplets). Applied the final v12 visual polish (smoothed routed connectors and tighter `own_zone`) to [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) and started the final evaluation + 3D renders. Waiting for completion.
+
+Set `own_zone` to the 1.7 mm sweet spot (keeping the smoothed routed connectors from v12) and started the final `eval_fidelity.py` run, 3D renders, and `stitchcore.py` self-check. Waiting for completion.
+
+Moved visible connector smoothing to run after route acceptance (keeping hidden `travel` centered under `cover`) and started the final `eval_fidelity.py` + `render3d.py` run. Waiting for completion.
+
+Implemented **Flow-Conforming Boustrophedon Wavefront Thread Painting (FATP)** in [gen.py](file://spike/hand_stitch/approaches/invent/gen.py) and documented the design, iterations, and Dart port path in [NOTES.md](file://spike/hand_stitch/approaches/invent/NOTES.md).
+
+### Approach Summary
+- **Image-type routing**: Classifies flat/synthetic art vs. photos from luminance-gradient concentration, palette quantization error, and flat-area fraction. Flat art uses the `base/` region/satin/tatami pipeline plus corner-pinned triple-run (`bean_pinned`) for lines; photos use FATP.
+- **Per-pixel $\le 2$-thread Lab optical mixing + alpha-compositing inversion**: Builds an adaptive palette (6–12 colours) with chromatic + dark-detail seeding, solves each pixel as a 2-thread blend $(c_1, c_2, w)$ in CIE Lab, and converts blend weights into a dark-to-light layer stack with calibrated translucent spacing (`pitch = 0.54 / alpha` with coverage exponents) so overlapping threads hit target luminance without posterising or over-brightening.
+- **Flow-Conforming Boustrophedon Wavefront ribbons**: Traces smooth streamlines along a blended structure-tensor + SDF-tangent orientation field, then marches perpendicular wavefronts with variable local pitch (`0.38–1.8 mm`) and alternating directions (`back-and-forth` without doubled backtracking), modulated by staggered long-short stitch lengths (`2.0–4.4 mm` with `0.5–6.1 mm` hard bounds).
+- **Stack-aware routing & late crisp details**: Sews each thread colour as a single block ordered dark-to-light; routes inter-ribbon travel hidden under future layers (`cover`) or inside its own layer (`own`), with post-acceptance smoothing; sews thin dark/light linear features (e.g., whiskers, catchlights) at the end of their colour block so fills never bury them.
+
+---
+
+### Final Benchmark Scores (`120 mm` width, [fidelity.json](file://spike/hand_stitch/approaches/invent/out/fidelity.json))
+
+| image | `de_mean` (Ctrl → Ours) | `detail_corr` (Ctrl → Ours) | `colors` (Ctrl → Ours) | `trims` (Ctrl → Ours) | `stitches` (Ctrl → Ours) | `share_1_5mm` | `too_short` / `too_long` | `stack_p99` (Ctrl → Ours) | `uncovered_travel_mm` (Ctrl → Ours) |
+|---|---|---|---|---|---|---|---|---|---|
+| `cat_vibrissae.jpg` | 8.68 → **5.96** (-31%) | 0.407 → **0.660** (+62%) | 8 → 9 | 16 → **13** | 21,100 → **18,506** | 0.967 | 0 / 0 | 11 → **8** | 89.7 → **73.8** |
+| `man.jpg` | 8.96 → **4.33** (-52%) | 0.757 → **0.884** (+17%) | 7 → 7 | 6 → 14 | 13,966 → **11,520** | 0.969 | 0 / 0 | 10 → **7** | 58.5 → **25.9** |
+| `macaw.jpg` | 11.70 → **5.71** (-51%) | 0.407 → **0.836** (+105%) | 6 → 11 | 8 → 14 | 21,994 → **21,304** | 0.968 | 0 / 0 | 9 → **7** | 119.2 → **41.8** |
+| `shapes.png` | 6.96 → **6.90** | 0.885 → **0.889** | 8 → 8 | 18 → **18** | 5,672 → **5,670** | 0.943 | 0 / 0 | 8 → **8** | 4.1 → **0.0** |
+
+Every metric matches between `_metrics.json` and recomputed `.emb.svg` (`gen_trims == trims`, `gen_stack_p99 == stack_p99`).
+
+**Unseen gallery generalization** (`approaches/invent/out_extra/`, no tuning):
+- `rose.jpg`: `de_mean 5.67`, `detail_corr 0.873`, `colors 11`, `trims 21`, `stitches 13,684`, `stack_p99 7`, `uncovered_travel_mm 60.9`
+- `husky.jpg`: `de_mean 5.20`, `detail_corr 0.875`, `colors 8`, `trims 14`, `stitches 26,646`, `stack_p99 7`, `uncovered_travel_mm 107.2`
+- `sunflower.jpg`: `de_mean 7.61`, `detail_corr 0.904`, `colors 11`, `trims 47`, `stitches 13,355`, `stack_p99 7`, `uncovered_travel_mm 50.5`
+- `illustration.png`: `de_mean 3.21`, `detail_corr 0.923`, `colors 10`, `trims 10`, `stitches 11,138`, `stack_p99 5`, `uncovered_travel_mm 20.9`
+
+---
+
+### Visual & 3D Thread Render Check
+Rendered realistic 3D thread previews with `render3d.py` and inspected [cat_vibrissae_3d.png](file://spike/hand_stitch/approaches/invent/out/cat_vibrissae_3d.png), [macaw_3d.png](file://spike/hand_stitch/approaches/invent/out/macaw_3d.png), and [man_3d.png](file://spike/hand_stitch/approaches/invent/out/man_3d.png) alongside the fidelity plates:
+- **What reads well**: `macaw_3d.png` has directional feather sheen and clean blue/yellow/black/white blending without hard borders; `man_3d.png` fixes the control's pale-pink skin drift and renders accurate warm brown skin tones and sculpted facial planes; `cat_vibrissae_3d.png` shows directional tabby fur flow, green irises with dark pupils, and crisp white whiskers sewn on top.
+- **Honest trade-offs**: Trims on `man` (`6 → 14`) and `macaw` (`8 → 14`) are higher than control because adaptive palettes (`macaw` 11 colours vs. 6) and disconnected highlight/detail islands require either trims or visible jumps; faint curved top-layer connectors also remain visible across smooth highlight regions on `cat_vibrissae` and `man` to avoid adding another ~10–15 trims.
+
+Saved the durable FATP translucent-layer shading calibration and stack-aware connector routing lessons to Memroot.
