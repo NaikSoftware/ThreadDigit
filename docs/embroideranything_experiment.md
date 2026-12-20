@@ -3,8 +3,21 @@
 This is an **offline importer**, not a second generator in the Flutter app.
 The app's existing photo algorithm is unchanged. ThreadDigit does not bundle
 the upstream code or models; the [upstream project][upstream] has separate
-noncommercial code and model terms. Its generation step requires CUDA and
-access to the gated DINOv3 weights. Only run it in an eligible research setup.
+noncommercial code and model terms. The original CLI uses CUDA and DINOv3 weights.
+Only run it in an eligible research setup.
+
+## Results on all 22 samples
+
+The [3D comparison](../spike/hand_stitch/comparison/) includes a standalone
+HTML viewer, a PDF, stitch statistics and the input archives for the importer.
+It uses an offline CPU adaptation of the authors' inference pipeline.
+The hand_stitch designs are 120 mm wide. EmbroiderAnything uses a masked crop
+with a 99 mm long side. These different dimensions affect stitch counts.
+
+The paper setting leaves the palette unrestricted. To inspect a design from
+`patterns.zip`, set `--color-limit` to its `paper_unique_rgb8` value in
+[`stitch-stats.csv`](../spike/hand_stitch/comparison/stitch-stats.csv).
+The archive also contains the converted `paper.emb.svg` for each sample.
 
 ## Try one photo
 
