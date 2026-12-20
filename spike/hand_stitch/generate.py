@@ -23,9 +23,13 @@ import math
 import os
 import sys
 import time
+from contextlib import ExitStack
+from zipfile import BadZipFile
 
 import cv2
 import numpy as np
+
+from learned_guide import guide_complex_fill, load_moments, resolve_guide, routing_regressions
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "base"))
@@ -525,21 +529,77 @@ def main():
     ap.add_argument("--width-mm", type=float, default=120)
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=7)
+    guides = ap.add_mutually_exclusive_group()
+    guides.add_argument("--ea-guide", metavar="SAMPLE_DIR",
+                        help="Override automatic guide discovery with a registered sample directory")
+    guides.add_argument("--no-ea-guide", action="store_true",
+                        help="Use native directions only, even when a registered guide is available")
+    ap.add_argument("--ea-guide-strength", type=float, default=0.2,
+                    help="Maximum influence of the learned direction guide (0–1)")
+    ap.add_argument("--ea-guide-unchecked", action="store_true",
+                    help="Export the guided candidate without the routing guard (for comparisons only)")
     args = ap.parse_args()
+    if not 0 <= args.ea_guide_strength <= 1:
+        ap.error("--ea-guide-strength must be between 0 and 1")
     t0 = time.time()
     log = lambda *a: print(f"[{time.time() - t0:6.1f}s]", *a, flush=True)
     img = cv2.imread(args.image)
-    h, w = img.shape[:2]
-    s = args.width_mm / w
-    W, H = args.width_mm, h * s
+    if img is None:
+        ap.error(f"Cannot read image: {args.image}")
     mask, minfo = A.subject_mask(img, args.width_mm)
-    if minfo["synthetic"]:  # flat art: typed objects (tatami / satin / ring / run), deterministic
+    if minfo["synthetic"]:  # never load or apply the guide to typed flat artwork
         log("flat art -> typed.py")
-        design, info, tmap = TY.main_flat(img, mask, minfo, s, args, log)
+        design, info, tmap = TY.main_flat(img, mask, minfo, args.width_mm / img.shape[1], args, log)
         info["mask"] = minfo
         return TY.finish(design, info, tmap, img, args, t0)
     if MASK_REFINE:  # drop hanging scene parts (leaves, shirt wisps) and thin appendages
         mask = mask_refine.refine(img, mask, args.width_mm)
+
+    guide = None
+    if not args.no_ea_guide and args.ea_guide_strength:
+        resources = resolve_guide(args.image, args.ea_guide)
+        # Only registration/discovery errors belong to the guide. Algorithm errors
+        # after registration still fail the run instead of silently changing output.
+        with ExitStack() as stack:
+            try:
+                directory, source = stack.enter_context(resources)
+            except (BadZipFile, OSError, KeyError, ValueError) as exc:
+                log(f"learned guide unavailable: {exc}; using native directions")
+                directory = source = None
+            if directory is not None:
+                try:
+                    moments, registered_mask = load_moments(
+                        directory, args.image, mask.shape, args.width_mm / img.shape[1])
+                    guide = (moments, registered_mask, source)
+                except (BadZipFile, OSError, KeyError, ValueError) as exc:
+                    if source != "archive":
+                        ap.error(str(exc))
+                    log(f"learned guide unavailable: {exc}; using native directions")
+            elif source is None:
+                log("no registered guide; using native directions")
+
+    design, m = plan_photo(img, mask, minfo, args, log, guide)
+    if guide is not None and m["learned_guide"]["supported_pixels"] and not args.ea_guide_unchecked:
+        log("checking native routing budget")
+        native, native_m = plan_photo(img, mask, minfo, args, log)
+        regressions = routing_regressions(native_m, m)
+        info = m["learned_guide"]
+        info.update(applied=not regressions, routing_regressions=regressions,
+                    candidate_trims=m["trims"], native_trims=native_m["trims"],
+                    candidate_color_changes=m["color_changes"], native_color_changes=native_m["color_changes"])
+        if regressions:
+            log(f"keeping native plan: guided plan increased {', '.join(regressions)}")
+            design, m = native, native_m
+        m["learned_guide"] = info
+    write_photo(design, m, img, args, t0)
+
+
+def plan_photo(img, mask, minfo, args, log, guide=None):
+    h, w = img.shape[:2]
+    s = args.width_mm / w
+    W, H = args.width_mm, h * s
+    SOFT.clear()
+    STK.clear()
     rng = np.random.default_rng(args.seed)
     cv2.setRNGSeed(args.seed)
     G.BOUNDS[:] = [W, H]
@@ -602,7 +662,14 @@ def main():
         sub = carve[y0:y0 + b["m"].shape[0], x0:x0 + b["m"].shape[1]]
         sub |= cv2.dilate(b["m"].astype(np.uint8), np.ones((3, 3), np.uint8))[:sub.shape[0], :sub.shape[1]]
     l2 = l2_pieces(lines, blobs, s) + (fpieces if L2_ON else [])
-    pieces, T, Tw = lattice(mask & (carve == 0), theta, s, rng, lab, log)
+    fill = mask & (carve == 0)
+    guide_info = None
+    if guide is not None:
+        moments, registered_mask, source = guide
+        theta, guide_info = guide_complex_fill(theta, coh, fill, moments, registered_mask, args.ea_guide_strength)
+        guide_info["source"] = source
+        log(f"learned guide: {guide_info['guided_pixels']} / {guide_info['fill_pixels']} complex-fill pixels")
+    pieces, T, Tw = lattice(fill, theta, s, rng, lab, log)
 
     shape = (int(round(H * P)), int(round(W * P)))
     photo = A.lab_of(cv2.resize(img, (shape[1], shape[0]), interpolation=cv2.INTER_AREA))
@@ -747,22 +814,9 @@ def main():
     cc = [c.color for c in design.cmds if c.op == sc.COLOR_CHANGE]
     assert len(cc) == len(set(cc)), f"a colour is sewn in more than one block: {cc}"
 
-    if os.environ.get("DBG_RENDER"):  # visible connectors red, hidden travel magenta
-        dd = sc.Design(W, H, threads + [sc.Thread((255, 0, 0))],
-                       [sc.Cmd(c.x, c.y, c.op, len(threads) if c.tag in ("connector", "hop") else c.color, c.tag) for c in design.cmds])
-        sc.render(dd, args.out + "_conn.png", debug=True)
-    if os.environ.get("DUMP"):  # experiments: tagged segments for offline analysis
-        import pickle
-        pickle.dump(list(sc.segments(design)), open(args.out + "_segs.pkl", "wb"))
     m = sc.metrics(design)
     mk10 = cv2.resize(mask.astype(np.uint8), (int(W * G.PPM) + 1, int(H * G.PPM) + 1), interpolation=cv2.INTER_NEAREST) > 0
     m.update(G.extra_metrics(list(sc.segments(design)), H, W, theta, s, mk10))
-    out = args.out
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
-    sc.render(design, out + "_render.png")
-    sc.write_emb_svg(design, out + ".emb.svg", name=os.path.basename(out))
-    rend = cv2.imread(out + "_render.png")
-    cv2.imwrite(out + "_compare.png", np.hstack([cv2.resize(img, (rend.shape[1], rend.shape[0]), interpolation=cv2.INTER_AREA), rend]))
     m["stack_p99_breakdown"] = LY.stack_parts(design)
     m["connective_visibility"] = connective_visibility(design, rgbs)
     lt = {}
@@ -777,9 +831,29 @@ def main():
              pull_compensation=[dict(thread=f"c{k + 1}", **{a: round(b, 3) if isinstance(b, float) else b for a, b in v.items()})
                                 for k, v in sorted(comp_log.items())],
              routing=rstats, internal_de=round(cv.de_mean(), 2),
-             colour_bias_dE=round(float(np.linalg.norm(cv.r1[mc].mean(0))), 2), mask=dict(minfo, refined_frac=round(float(mask.mean()), 3)), runtime_s=round(time.time() - t0, 1))
-    json.dump(m, open(out + "_metrics.json", "w"), indent=1, default=str)
+             colour_bias_dE=round(float(np.linalg.norm(cv.r1[mc].mean(0))), 2), mask=dict(minfo, refined_frac=round(float(mask.mean()), 3)))
+    if guide_info is not None:
+        m["learned_guide"] = guide_info
+    return design, m
+
+
+def write_photo(design, m, img, args, t0):
     assert m["too_long"] == 0, m["too_long"]
+    m["runtime_s"] = round(time.time() - t0, 1)
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    if os.environ.get("DBG_RENDER"):  # visible connectors red, hidden travel magenta
+        dd = sc.Design(design.width_mm, design.height_mm, design.threads + [sc.Thread((255, 0, 0))],
+                       [sc.Cmd(c.x, c.y, c.op, len(design.threads) if c.tag in ("connector", "hop") else c.color, c.tag) for c in design.cmds])
+        sc.render(dd, args.out + "_conn.png", debug=True)
+    if os.environ.get("DUMP"):  # experiments: tagged segments for offline analysis
+        import pickle
+        pickle.dump(list(sc.segments(design)), open(args.out + "_segs.pkl", "wb"))
+    out = args.out
+    sc.render(design, out + "_render.png")
+    sc.write_emb_svg(design, out + ".emb.svg", name=os.path.basename(out))
+    rend = cv2.imread(out + "_render.png")
+    cv2.imwrite(out + "_compare.png", np.hstack([cv2.resize(img, (rend.shape[1], rend.shape[0]), interpolation=cv2.INTER_AREA), rend]))
+    json.dump(m, open(out + "_metrics.json", "w"), indent=1, default=str)
     print(json.dumps({k: v for k, v in m.items() if k not in ("pull_compensation", "mask")}, indent=1, default=str))
 
 
