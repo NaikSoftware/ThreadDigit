@@ -1,8 +1,13 @@
-import 'package:flutter/material.dart';
+import 'dart:convert';
 import 'dart:ui' as ui;
 
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/material.dart';
+
 import 'models/embroidery_parameters.dart';
+import 'services/external_stitch_import.dart';
 import 'services/photo_to_embroidery_service.dart';
+import 'widgets/stitch_pattern_preview.dart';
 import 'package:image_picker/image_picker.dart';
 import '../colors/widgets/color_sequence_widget.dart';
 
@@ -20,9 +25,12 @@ class _PhotoToEmbroideryPageState extends State<PhotoToEmbroideryPage> {
   
   ui.Image? _selectedImage;
   bool _isProcessing = false;
+  bool _isImporting = false;
+  bool get _isBusy => _isProcessing || _isImporting;
   double _progress = 0.0;
   String _progressText = '';
   EmbroideryGenerationResult? _result;
+  bool _showStitchPreview = false;
   
   // Simple algorithm parameters
   int _colorLimit = 8;
@@ -36,116 +44,119 @@ class _PhotoToEmbroideryPageState extends State<PhotoToEmbroideryPage> {
         title: const Text('Photo to Embroidery'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
-      body: Padding(
+      body: ListView(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Image selection
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  children: [
-                    if (_selectedImage != null) ...[
-                      Text('Image: ${_selectedImage!.width}x${_selectedImage!.height}px'),
-                      const SizedBox(height: 16),
-                    ],
-                    ElevatedButton.icon(
-                      onPressed: _isProcessing ? null : _pickImage,
-                      icon: const Icon(Icons.photo),
-                      label: const Text('Select Photo'),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            
-            const SizedBox(height: 16),
-            
-            // Simple parameters
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Settings', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        children: [
+          // Image selection
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                children: [
+                  if (_selectedImage != null) ...[
+                    Text('Image: ${_selectedImage!.width}x${_selectedImage!.height}px'),
                     const SizedBox(height: 16),
-                    
-                    Text('Colors: $_colorLimit'),
-                    Slider(
-                      value: _colorLimit.toDouble(),
-                      min: 2,
-                      max: 16,
-                      divisions: 14,
-                      onChanged: _isProcessing ? null : (value) {
-                        setState(() {
-                          _colorLimit = value.toInt();
-                        });
-                      },
-                    ),
-                    
-                    Text('Max Stitch Length: ${_maxStitchLength.toStringAsFixed(1)} mm'),
-                    Slider(
-                      value: _maxStitchLength,
-                      min: 1.0,
-                      max: 10.0,
-                      divisions: 18,
-                      onChanged: _isProcessing ? null : (value) {
-                        setState(() {
-                          _maxStitchLength = value;
-                        });
-                      },
-                    ),
-                    
-                    Text('Density: ${_density.toStringAsFixed(1)}'),
-                    Slider(
-                      value: _density,
-                      min: 2.0,
-                      max: 8.0,
-                      divisions: 12,
-                      onChanged: _isProcessing ? null : (value) {
-                        setState(() {
-                          _density = value;
-                        });
-                      },
-                    ),
                   ],
-                ),
+                  ElevatedButton.icon(
+                    onPressed: _isBusy ? null : _pickImage,
+                    icon: const Icon(Icons.photo),
+                    label: const Text('Select Photo'),
+                  ),
+                  TextButton.icon(
+                    onPressed: _isBusy ? null : _importStitches,
+                    icon: const Icon(Icons.file_open),
+                    label: const Text('Import stitches (.emb.svg)'),
+                  ),
+                ],
               ),
             ),
-            
-            const SizedBox(height: 16),
-            
-            // Process button
-            ElevatedButton.icon(
-              onPressed: (_selectedImage != null && !_isProcessing) ? _processImage : null,
-              icon: _isProcessing 
-                ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.auto_fix_high),
-              label: Text(_isProcessing ? 'Processing...' : 'Generate Embroidery'),
-              style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 16),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Simple parameters
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Settings', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 16),
+
+                  Text('Colors: $_colorLimit'),
+                  Slider(
+                    value: _colorLimit.toDouble(),
+                    min: 2,
+                    max: 16,
+                    divisions: 14,
+                    onChanged: _isBusy ? null : (value) {
+                      setState(() {
+                        _colorLimit = value.toInt();
+                      });
+                    },
+                  ),
+
+                  Text('Max Stitch Length: ${_maxStitchLength.toStringAsFixed(1)} mm'),
+                  Slider(
+                    value: _maxStitchLength,
+                    min: 1.0,
+                    max: 10.0,
+                    divisions: 18,
+                    onChanged: _isBusy ? null : (value) {
+                      setState(() {
+                        _maxStitchLength = value;
+                      });
+                    },
+                  ),
+
+                  Text('Density: ${_density.toStringAsFixed(1)}'),
+                  Slider(
+                    value: _density,
+                    min: 2.0,
+                    max: 8.0,
+                    divisions: 12,
+                    onChanged: _isBusy ? null : (value) {
+                      setState(() {
+                        _density = value;
+                      });
+                    },
+                  ),
+                ],
               ),
             ),
-            
-            // Progress
-            if (_isProcessing) ...[
-              const SizedBox(height: 16),
-              LinearProgressIndicator(value: _progress),
-              const SizedBox(height: 8),
-              Text(_progressText, textAlign: TextAlign.center),
-            ],
-            
-            const SizedBox(height: 16),
-            
-            // Results
-            Expanded(
-              child: _buildResults(),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Process button
+          ElevatedButton.icon(
+            onPressed: (_selectedImage != null && !_isBusy) ? _processImage : null,
+            icon: _isProcessing
+              ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+              : const Icon(Icons.auto_fix_high),
+            label: Text(_isProcessing ? 'Processing...' : 'Generate Embroidery'),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16),
             ),
+          ),
+
+          // Progress
+          if (_isProcessing) ...[
+            const SizedBox(height: 16),
+            LinearProgressIndicator(value: _progress),
+            const SizedBox(height: 8),
+            Text(_progressText, textAlign: TextAlign.center),
           ],
-        ),
+
+          const SizedBox(height: 16),
+
+          // Results
+          SizedBox(
+            height: _showStitchPreview ? 340 : 230,
+            child: _buildResults(),
+          ),
+        ],
       ),
     );
   }
@@ -153,7 +164,7 @@ class _PhotoToEmbroideryPageState extends State<PhotoToEmbroideryPage> {
   Widget _buildResults() {
     if (_result == null) {
       return const Center(
-        child: Text('Select a photo and generate embroidery to see results'),
+        child: Text('Select a photo or import a stitch design to see results'),
       );
     }
 
@@ -202,6 +213,16 @@ class _PhotoToEmbroideryPageState extends State<PhotoToEmbroideryPage> {
               height: 60,
               child: ColorSequenceWidget(threadColors: pattern.threads.values.toList()),
             ),
+            if (_showStitchPreview)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: ColoredBox(
+                    color: Colors.grey.shade200,
+                    child: CustomPaint(painter: StitchPatternPreview(pattern), child: const SizedBox.expand()),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -215,6 +236,33 @@ class _PhotoToEmbroideryPageState extends State<PhotoToEmbroideryPage> {
         Text(label, style: const TextStyle(fontSize: 12)),
       ],
     );
+  }
+
+  Future<void> _importStitches() async {
+    setState(() => _isImporting = true);
+    try {
+      final selection = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['svg'],
+        withData: true,
+      );
+      if (!mounted || selection == null) return;
+      final file = selection.files.single;
+      final stopwatch = Stopwatch()..start();
+      final bytes = file.bytes;
+      if (bytes == null) throw const FormatException('The selected file could not be read.');
+      final pattern = const ExternalStitchImport().read(utf8.decode(bytes));
+      stopwatch.stop();
+      setState(() {
+        _result = EmbroideryGenerationResult.success(pattern: pattern, processingTimeMs: stopwatch.elapsedMilliseconds);
+        _showStitchPreview = true;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not import stitches: $error')));
+    } finally {
+      if (mounted) setState(() => _isImporting = false);
+    }
   }
 
   Future<void> _pickImage() async {
@@ -245,6 +293,7 @@ class _PhotoToEmbroideryPageState extends State<PhotoToEmbroideryPage> {
       _isProcessing = true;
       _progress = 0.0;
       _progressText = 'Starting...';
+      _showStitchPreview = false;
     });
 
     try {

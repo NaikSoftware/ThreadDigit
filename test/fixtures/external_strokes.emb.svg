@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:emb="http://thread-digit.app/embroidery/v1" xmlns:inkstitch="http://inkstitch.org/namespace" width="100mm" height="50mm" viewBox="0 0 100 50" emb:version="2.0" emb:units="mm">
+  <metadata>
+    <emb:design elementCount="3" widthMm="100" heightMm="50" notes="External research pattern; inspect stitches and settings before machine use.">
+      <emb:palette>
+        <emb:thread id="t1" catalog="External RGB" code="0000FF" name="#0000FF" rgb="#0000FF" />
+        <emb:thread id="t2" catalog="External RGB" code="FF0000" name="#FF0000" rgb="#FF0000" />
+      </emb:palette>
+    </emb:design>
+  </metadata>
+  <polyline points="0,50 25,0" fill="none" stroke="#0000FF" stroke-width="0.25" inkstitch:stroke_method="manual_stitch" inkstitch:trim_after="true" emb:elementType="manual_stitch" emb:threadId="t1" />
+  <polyline points="50,0 75,0 100,0" fill="none" stroke="#FF0000" stroke-width="0.25" inkstitch:stroke_method="manual_stitch" inkstitch:trim_after="true" emb:elementType="manual_stitch" emb:threadId="t2" />
+  <polyline points="50,50 100,50" fill="none" stroke="#0000FF" stroke-width="0.25" inkstitch:stroke_method="manual_stitch" inkstitch:trim_after="true" emb:elementType="manual_stitch" emb:threadId="t1" />
+</svg>
