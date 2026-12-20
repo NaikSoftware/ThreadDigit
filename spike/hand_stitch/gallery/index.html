@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ThreadDigit — спайк: фото → ручні стібки</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f5f2;--fg:#1d1d1f;--mut:#6b6b70;--card:#fff;--line:#e3e1dc}
+@media (prefers-color-scheme:dark){:root{--bg:#151517;--fg:#ececf0;--mut:#9a9aa2;--card:#1e1e21;--line:#2e2e33}}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+header{max-width:1200px;margin:0 auto;padding:32px 20px 8px} h1{font-size:26px;margin:0 0 6px}
+header p{color:var(--mut);margin:4px 0;max-width:80ch}
+main{max-width:1200px;margin:0 auto;padding:12px 20px 60px;display:grid;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{margin:0 0 10px;font-size:18px}
+.row{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;align-items:start;margin-bottom:12px}
+figure{margin:0} img{width:100%;border-radius:8px;display:block} figcaption{color:var(--mut);font-size:13px;margin-top:4px}
+.zoom img{max-width:520px} table{border-collapse:collapse;font-size:13px} th{text-align:left;color:var(--mut);font-weight:500;padding:2px 12px 2px 0}
+td{font-family:ui-monospace,monospace} .attr{color:var(--mut);font-size:12px} .err{white-space:pre-wrap;color:#c33}
+@media (max-width:800px){.row{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Фото → стібки, схожі на ручні (спайк)</h1>
+<p>Кожне зображення пройшло той самий алгоритм без ручних підказок. Праворуч — рендер лише зі списку стібків (без фото під ним):
+кожна нитка намальована як скручена нитка з відблиском і тінню, у порядку шиття. Метрики: обрізки, зміни кольору, проходи на колір,
+непокриті переходи. Файли DST/PES можна відкрити в Embird.</p></header>
+<main>
+<section class="card">
+  <h2>cat_vibrissae</h2>
+  <div class="row">
+    <figure><img src="img/cat_vibrissae_photo.jpg" alt="photo cat_vibrissae"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/cat_vibrissae_real.jpg" alt="embroidery render cat_vibrissae"><figcaption>Вишивка (рендер стібків, тканина: light)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/cat_vibrissae_zoom.jpg" alt="zoom cat_vibrissae"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>4.23</td></tr><tr><th>detail_corr</th><td>0.702</td></tr><tr><th>de_mean_r</th><td>4.22</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 1.7, &quot;bands_dLab&quot;: [[0, 30, 0.34, 1.7000000476837158, 0.0, -0.20000000298023224], [30, 45, 0.47, -0.800000011920929, -0.20000000298023224, 0.800000011920929], [45, 60, 0.19, -0.20000000298023224, 0.8999999761581421, 1.7000000476837158]]}</td></tr><tr><th>size_mm</th><td>&quot;120x80&quot;</td></tr><tr><th>colors</th><td>11</td></tr><tr><th>stitches</th><td>15454</td></tr><tr><th>trims</th><td>8</td></tr><tr><th>color_changes</th><td>10</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 1, &quot;1&quot;: 1, &quot;2&quot;: 1, &quot;3&quot;: 1, &quot;4&quot;: 1, &quot;5&quot;: 2, &quot;6&quot;: 1, &quot;7&quot;: 1, &quot;8&quot;: 1, &quot;9&quot;: 1, &quot;11&quot;: 8}</td></tr><tr><th>uncovered_travel_mm</th><td>38.0</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>1.98</td></tr><tr><th>stack_p99</th><td>7</td></tr></table>
+      <p class="dl">Файли: <a href="files/cat_vibrissae.dst">DST</a> · <a href="files/cat_vibrissae.pes">PES</a> · <a href="files/cat_vibrissae.emb.svg">.emb.svg</a></p>
+      <p class="attr">&quot;CatVibrissaeFullFace.JPG&quot;, CC BY-SA 3.0,</p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>husky</h2>
+  <div class="row">
+    <figure><img src="img/husky_photo.jpg" alt="photo husky"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/husky_real.jpg" alt="embroidery render husky"><figcaption>Вишивка (рендер стібків, тканина: dark)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/husky_zoom.jpg" alt="zoom husky"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>4.26</td></tr><tr><th>detail_corr</th><td>0.909</td></tr><tr><th>de_mean_r</th><td>4.26</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 2.9, &quot;bands_dLab&quot;: [[0, 30, 0.08, 2.9000000953674316, 0.6000000238418579, -0.699999988079071], [30, 45, 0.16, 0.30000001192092896, 0.6000000238418579, -0.8999999761581421], [45, 60, 0.27, -0.5, 0.0, -0.5], [60, 75, 0.31, -0.800000011920929, 0.20000000298023224, -0.30000001192092896], [75, 101, 0.18, -2.799999952316284, -0.10000000149011612, -0.20000000298023224]]}</td></tr><tr><th>size_mm</th><td>&quot;120x112&quot;</td></tr><tr><th>colors</th><td>11</td></tr><tr><th>stitches</th><td>26150</td></tr><tr><th>trims</th><td>9</td></tr><tr><th>color_changes</th><td>10</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 1, &quot;1&quot;: 1, &quot;2&quot;: 1, &quot;3&quot;: 1, &quot;4&quot;: 1, &quot;5&quot;: 1, &quot;6&quot;: 1, &quot;7&quot;: 1, &quot;8&quot;: 5, &quot;9&quot;: 3, &quot;10&quot;: 4}</td></tr><tr><th>uncovered_travel_mm</th><td>120.9</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>1.75</td></tr><tr><th>stack_p99</th><td>7</td></tr></table>
+      <p class="dl">Файли: <a href="files/husky.dst">DST</a> · <a href="files/husky.pes">PES</a> · <a href="files/husky.emb.svg">.emb.svg</a></p>
+      <p class="attr">&quot;Siberian_Husky_(6163026231).jpg&quot; by bluesbby from Mountain View, USA, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Siberian_Husky_%286163026231%29.jpg (960px thumbnail)</p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>man</h2>
+  <div class="row">
+    <figure><img src="img/man_photo.jpg" alt="photo man"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/man_real.jpg" alt="embroidery render man"><figcaption>Вишивка (рендер стібків, тканина: light)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/man_zoom.jpg" alt="zoom man"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>5.5</td></tr><tr><th>detail_corr</th><td>0.888</td></tr><tr><th>de_mean_r</th><td>4.01</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 1.4, &quot;bands_dLab&quot;: [[0, 30, 0.12, 1.2999999523162842, 1.2999999523162842, 0.20000000298023224], [30, 45, 0.24, -0.4000000059604645, 0.5, 0.4000000059604645], [45, 60, 0.26, -0.6000000238418579, -1.0, -0.699999988079071], [60, 75, 0.35, -1.399999976158142, -1.100000023841858, -0.800000011920929]]}</td></tr><tr><th>size_mm</th><td>&quot;120x80&quot;</td></tr><tr><th>colors</th><td>9</td></tr><tr><th>stitches</th><td>9991</td></tr><tr><th>trims</th><td>7</td></tr><tr><th>color_changes</th><td>8</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 1, &quot;1&quot;: 2, &quot;2&quot;: 1, &quot;3&quot;: 1, &quot;4&quot;: 2, &quot;5&quot;: 1, &quot;6&quot;: 3, &quot;7&quot;: 4, &quot;8&quot;: 1}</td></tr><tr><th>uncovered_travel_mm</th><td>35.0</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>1.97</td></tr><tr><th>stack_p99</th><td>6</td></tr></table>
+      <p class="dl">Файли: <a href="files/man.dst">DST</a> · <a href="files/man.pes">PES</a> · <a href="files/man.emb.svg">.emb.svg</a></p>
+      <p class="attr">&quot;Face_portrait_(Unsplash).jpg&quot; by William Stitt willpower, CC0, https://commons.wikimedia.org/wiki/File:Face_portrait_%28Unsplash%29.jpg (960px thumbnail)</p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>girl</h2>
+  <div class="row">
+    <figure><img src="img/girl_photo.jpg" alt="photo girl"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/girl_real.jpg" alt="embroidery render girl"><figcaption>Вишивка (рендер стібків, тканина: dark)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/girl_zoom.jpg" alt="zoom girl"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>4.43</td></tr><tr><th>detail_corr</th><td>0.766</td></tr><tr><th>de_mean_r</th><td>4.12</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 1.5, &quot;bands_dLab&quot;: [[0, 30, 0.48, 0.20000000298023224, 0.800000011920929, 0.10000000149011612], [30, 45, 0.09, -0.800000011920929, 2.0999999046325684, -0.30000001192092896], [45, 60, 0.2, -1.399999976158142, 0.10000000149011612, -1.0], [60, 75, 0.2, -1.5, -0.5, -1.100000023841858]]}</td></tr><tr><th>size_mm</th><td>&quot;120x80&quot;</td></tr><tr><th>colors</th><td>11</td></tr><tr><th>stitches</th><td>12264</td></tr><tr><th>trims</th><td>2</td></tr><tr><th>color_changes</th><td>10</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 1, &quot;1&quot;: 2, &quot;2&quot;: 1, &quot;3&quot;: 1, &quot;4&quot;: 1, &quot;5&quot;: 1, &quot;6&quot;: 1, &quot;8&quot;: 2, &quot;9&quot;: 1, &quot;10&quot;: 1, &quot;11&quot;: 1}</td></tr><tr><th>uncovered_travel_mm</th><td>17.6</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>1.97</td></tr><tr><th>stack_p99</th><td>6</td></tr></table>
+      <p class="dl">Файли: <a href="files/girl.dst">DST</a> · <a href="files/girl.pes">PES</a> · <a href="files/girl.emb.svg">.emb.svg</a></p>
+      <p class="attr">&quot;Close_up_of_an_Indian_child_girl.jpg&quot; by Thacreations, CC0, https://commons.wikimedia.org/wiki/File:Close_up_of_an_Indian_child_girl.jpg (960px thumbnail)</p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>macaw</h2>
+  <div class="row">
+    <figure><img src="img/macaw_photo.jpg" alt="photo macaw"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/macaw_real.jpg" alt="embroidery render macaw"><figcaption>Вишивка (рендер стібків, тканина: dark)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/macaw_zoom.jpg" alt="zoom macaw"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>6.42</td></tr><tr><th>detail_corr</th><td>0.818</td></tr><tr><th>de_mean_r</th><td>6.42</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 3.1, &quot;bands_dLab&quot;: [[0, 30, 0.24, 3.0999999046325684, 0.10000000149011612, -0.6000000238418579], [30, 45, 0.24, 0.10000000149011612, 1.5, 0.4000000059604645], [45, 60, 0.18, -1.0, -0.20000000298023224, 0.20000000298023224], [60, 75, 0.31, 0.20000000298023224, -1.399999976158142, -1.100000023841858]]}</td></tr><tr><th>size_mm</th><td>&quot;120x180&quot;</td></tr><tr><th>colors</th><td>12</td></tr><tr><th>stitches</th><td>22246</td></tr><tr><th>trims</th><td>4</td></tr><tr><th>color_changes</th><td>11</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 1, &quot;1&quot;: 1, &quot;2&quot;: 1, &quot;3&quot;: 3, &quot;4&quot;: 1, &quot;5&quot;: 1, &quot;6&quot;: 1, &quot;7&quot;: 2, &quot;8&quot;: 1, &quot;9&quot;: 1, &quot;10&quot;: 2, &quot;11&quot;: 1}</td></tr><tr><th>uncovered_travel_mm</th><td>93.6</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>1.96</td></tr><tr><th>stack_p99</th><td>6</td></tr></table>
+      <p class="dl">Файли: <a href="files/macaw.dst">DST</a> · <a href="files/macaw.pes">PES</a> · <a href="files/macaw.emb.svg">.emb.svg</a></p>
+      <p class="attr">&quot;Blue_and_Gold_Macaw_Head_Close-Up_1.jpg&quot; by Amaury Laporte, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Blue_and_Gold_Macaw_Head_Close-Up_1.jpg (960px thumbnail)</p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>rose</h2>
+  <div class="row">
+    <figure><img src="img/rose_photo.jpg" alt="photo rose"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/rose_real.jpg" alt="embroidery render rose"><figcaption>Вишивка (рендер стібків, тканина: light)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/rose_zoom.jpg" alt="zoom rose"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>22.24</td></tr><tr><th>detail_corr</th><td>0.493</td></tr><tr><th>de_mean_r</th><td>6.09</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 3.3, &quot;bands_dLab&quot;: [[0, 30, 0.28, 3.299999952316284, 2.5, 2.0], [30, 45, 0.4, 2.5999999046325684, 1.600000023841858, 1.7999999523162842], [45, 60, 0.31, -0.4000000059604645, -0.800000011920929, 0.699999988079071]]}</td></tr><tr><th>size_mm</th><td>&quot;120x80&quot;</td></tr><tr><th>colors</th><td>11</td></tr><tr><th>stitches</th><td>10026</td></tr><tr><th>trims</th><td>4</td></tr><tr><th>color_changes</th><td>10</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 1, &quot;1&quot;: 1, &quot;2&quot;: 1, &quot;3&quot;: 1, &quot;4&quot;: 1, &quot;6&quot;: 1, &quot;7&quot;: 1, &quot;8&quot;: 1, &quot;9&quot;: 4, &quot;10&quot;: 2, &quot;11&quot;: 1}</td></tr><tr><th>uncovered_travel_mm</th><td>24.2</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>1.8</td></tr><tr><th>stack_p99</th><td>6</td></tr></table>
+      <p class="dl">Файли: <a href="files/rose.dst">DST</a> · <a href="files/rose.pes">PES</a> · <a href="files/rose.emb.svg">.emb.svg</a></p>
+      <p class="attr">&quot;Red_Rose_with_Water_drops.jpg&quot; by t-mizo, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Red_Rose_with_Water_drops.jpg (960px thumbnail)</p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>butterfly</h2>
+  <div class="row">
+    <figure><img src="img/butterfly_photo.jpg" alt="photo butterfly"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/butterfly_real.jpg" alt="embroidery render butterfly"><figcaption>Вишивка (рендер стібків, тканина: dark)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/butterfly_zoom.jpg" alt="zoom butterfly"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>6.85</td></tr><tr><th>detail_corr</th><td>0.839</td></tr><tr><th>de_mean_r</th><td>6.21</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 2.9, &quot;bands_dLab&quot;: [[0, 30, 0.34, 2.9000000953674316, 2.5999999046325684, 1.899999976158142], [30, 45, 0.36, 0.800000011920929, 0.6000000238418579, 1.899999976158142], [45, 60, 0.27, 1.399999976158142, -1.600000023841858, -1.399999976158142]]}</td></tr><tr><th>size_mm</th><td>&quot;120x80&quot;</td></tr><tr><th>colors</th><td>10</td></tr><tr><th>stitches</th><td>5308</td></tr><tr><th>trims</th><td>3</td></tr><tr><th>color_changes</th><td>9</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 1, &quot;1&quot;: 1, &quot;2&quot;: 1, &quot;3&quot;: 1, &quot;4&quot;: 1, &quot;6&quot;: 1, &quot;7&quot;: 2, &quot;8&quot;: 2, &quot;10&quot;: 1, &quot;11&quot;: 2}</td></tr><tr><th>uncovered_travel_mm</th><td>17.9</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>1.79</td></tr><tr><th>stack_p99</th><td>7</td></tr></table>
+      <p class="dl">Файли: <a href="files/butterfly.dst">DST</a> · <a href="files/butterfly.pes">PES</a> · <a href="files/butterfly.emb.svg">.emb.svg</a></p>
+      <p class="attr">&quot;Peacock_Pansy_Butterfly_Macro_Bangladesh.jpg&quot; by TausifAlHossain, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Peacock_Pansy_Butterfly_Macro_Bangladesh.jpg (960px thumbnail)</p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>sunflower</h2>
+  <div class="row">
+    <figure><img src="img/sunflower_photo.jpg" alt="photo sunflower"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/sunflower_real.jpg" alt="embroidery render sunflower"><figcaption>Вишивка (рендер стібків, тканина: dark)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/sunflower_zoom.jpg" alt="zoom sunflower"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>9.88</td></tr><tr><th>detail_corr</th><td>0.802</td></tr><tr><th>de_mean_r</th><td>9.1</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 4.5, &quot;bands_dLab&quot;: [[0, 30, 0.07, 3.5999999046325684, 2.5, 2.5], [30, 45, 0.15, 3.4000000953674316, 1.899999976158142, -1.2000000476837158], [45, 60, 0.25, 4.5, -0.800000011920929, -0.6000000238418579], [60, 75, 0.38, 1.7000000476837158, -0.6000000238418579, -0.5], [75, 101, 0.15, -1.5, 2.700000047683716, -3.4000000953674316]]}</td></tr><tr><th>size_mm</th><td>&quot;120x90&quot;</td></tr><tr><th>colors</th><td>12</td></tr><tr><th>stitches</th><td>14437</td></tr><tr><th>trims</th><td>14</td></tr><tr><th>color_changes</th><td>11</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 1, &quot;1&quot;: 1, &quot;2&quot;: 1, &quot;3&quot;: 1, &quot;4&quot;: 2, &quot;5&quot;: 2, &quot;6&quot;: 1, &quot;7&quot;: 5, &quot;8&quot;: 2, &quot;9&quot;: 5, &quot;10&quot;: 4, &quot;11&quot;: 1}</td></tr><tr><th>uncovered_travel_mm</th><td>50.1</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>1.75</td></tr><tr><th>stack_p99</th><td>7</td></tr></table>
+      <p class="dl">Файли: <a href="files/sunflower.dst">DST</a> · <a href="files/sunflower.pes">PES</a> · <a href="files/sunflower.emb.svg">.emb.svg</a></p>
+      <p class="attr">&quot;Sunflower_close-up15.jpg&quot; by Alan Levine, CC0, https://commons.wikimedia.org/wiki/File:Sunflower_close-up15.jpg (960px thumbnail)</p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>shapes</h2>
+  <div class="row">
+    <figure><img src="img/shapes_photo.jpg" alt="photo shapes"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/shapes_real.jpg" alt="embroidery render shapes"><figcaption>Вишивка (рендер стібків, тканина: dark)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/shapes_zoom.jpg" alt="zoom shapes"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>6.27</td></tr><tr><th>detail_corr</th><td>0.894</td></tr><tr><th>de_mean_r</th><td>6.27</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: true, &quot;max_abs_dL&quot;: 5.8, &quot;bands_dLab&quot;: [[30, 45, 0.06, -3.5999999046325684, 3.200000047683716, -0.0], [45, 60, 0.39, -1.2000000476837158, 0.699999988079071, 0.6000000238418579], [60, 75, 0.31, -3.0999999046325684, 1.7999999523162842, 0.5], [75, 101, 0.24, -5.800000190734863, 0.20000000298023224, 3.5999999046325684]]}</td></tr><tr><th>size_mm</th><td>&quot;120x90&quot;</td></tr><tr><th>colors</th><td>8</td></tr><tr><th>stitches</th><td>5066</td></tr><tr><th>trims</th><td>21</td></tr><tr><th>color_changes</th><td>7</td></tr><tr><th>runs_per_color</th><td>{&quot;2&quot;: 2, &quot;3&quot;: 2, &quot;8&quot;: 1, &quot;5&quot;: 4, &quot;6&quot;: 1, &quot;7&quot;: 4, &quot;1&quot;: 3, &quot;0&quot;: 12}</td></tr><tr><th>uncovered_travel_mm</th><td>0.0</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>3.01</td></tr><tr><th>stack_p99</th><td>6</td></tr></table>
+      <p class="dl">Файли: <a href="files/shapes.dst">DST</a> · <a href="files/shapes.pes">PES</a> · <a href="files/shapes.emb.svg">.emb.svg</a></p>
+      <p class="attr"></p></div>
+  </div>
+</section>
+<section class="card">
+  <h2>illustration</h2>
+  <div class="row">
+    <figure><img src="img/illustration_photo.jpg" alt="photo illustration"><figcaption>Фото</figcaption></figure>
+    <figure><img src="img/illustration_real.jpg" alt="embroidery render illustration"><figcaption>Вишивка (рендер стібків, тканина: dark)</figcaption></figure>
+  </div>
+  <div class="row">
+    <figure class="zoom"><img src="img/illustration_zoom.jpg" alt="zoom illustration"><figcaption>Зум</figcaption></figure>
+    <div><table><tr><th>de_mean</th><td>3.5</td></tr><tr><th>detail_corr</th><td>0.821</td></tr><tr><th>de_mean_r</th><td>3.5</td></tr><tr><th>lab_gate</th><td>{&quot;ok&quot;: false, &quot;max_abs_dL&quot;: 8.6, &quot;bands_dLab&quot;: [[30, 45, 0.06, 8.600000381469727, -7.199999809265137, -0.8999999761581421], [45, 60, 0.14, 6.0, -1.2999999523162842, 1.100000023841858], [60, 75, 0.28, -1.7999999523162842, 0.6000000238418579, -0.20000000298023224], [75, 101, 0.52, 0.10000000149011612, -0.10000000149011612, -0.20000000298023224]]}</td></tr><tr><th>size_mm</th><td>&quot;120x90&quot;</td></tr><tr><th>colors</th><td>7</td></tr><tr><th>stitches</th><td>10651</td></tr><tr><th>trims</th><td>30</td></tr><tr><th>color_changes</th><td>6</td></tr><tr><th>runs_per_color</th><td>{&quot;0&quot;: 2, &quot;2&quot;: 2, &quot;3&quot;: 3, &quot;5&quot;: 3, &quot;6&quot;: 16, &quot;4&quot;: 9, &quot;1&quot;: 2}</td></tr><tr><th>uncovered_travel_mm</th><td>22.4</td></tr><tr><th>too_long</th><td>0</td></tr><tr><th>stitch_len_median_mm</th><td>3.5</td></tr><tr><th>stack_p99</th><td>4</td></tr></table>
+      <p class="dl">Файли: <a href="files/illustration.dst">DST</a> · <a href="files/illustration.pes">PES</a> · <a href="files/illustration.emb.svg">.emb.svg</a></p>
+      <p class="attr"></p></div>
+  </div>
+</section></main></body></html>

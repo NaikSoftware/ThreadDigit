@@ -1,0 +1,3 @@
+compare.html -text -diff linguist-generated=true
+compare.pdf binary
+*.csv -text whitespace=cr-at-eol

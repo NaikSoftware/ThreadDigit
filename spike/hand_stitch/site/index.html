@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спайк ручної вишивки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: an honest spike report for the team, figures first
+   IDEA a thread-maker's shade card: white card, black print, one signal-red thread
+   PICTURE large photo-versus-stitches slider on the cat, then six approaches side by side
+   COLOUR white card / near-black ink, signal red #c8102e accent, linen grey for image wells; night = charcoal card
+   TYPE Barlow Condensed 700 for titles and figures, Barlow for text
+   LAYOUT laptop: title and figures across the top, slider full width beneath; phone: title, slider, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#141414,#f0eeea);--mut:light-dark(#5d5b57,#a9a6a0);--red:light-dark(#c8102e,#ff4d63);--well:light-dark(#ecebe7,#202020);--rule:light-dark(#d9d7d1,#333);--ok:light-dark(#1d7a46,#5fd08f);--warn:light-dark(#a35b00,#f0a44a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--red)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-top:10px solid var(--red)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:24px}
+.lede{font-size:17px;margin-top:12px}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;margin-top:18px}
+.ba figure,.tm figure{margin:0}
+.ba img,.tm img{width:100%;background:var(--bg);cursor:zoom-in}
+.ba figcaption,.tm figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.ba figcaption b{color:var(--ink)}
+.lbl{display:grid;grid-template-columns:repeat(3,1fr);font:600 13px Barlow,sans-serif;color:var(--mut);margin-bottom:4px}
+.tm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;margin-top:24px}
+@media(max-width:860px){.ba,.tm{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.fg b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.fg span{color:var(--mut);font-size:14px}
+.fg s{text-decoration:none;color:var(--mut);font-size:.55em;margin-right:4px}
+.cmp{position:relative;background:var(--well);overflow:hidden;user-select:none;height:clamp(300px,62vh,600px)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cmp .ov{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--red);pointer-events:none}
+.cmp .tag{position:absolute;bottom:10px;padding:2px 8px;background:var(--bg);font-size:14px;font-weight:600}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible+.bar{outline:3px solid var(--ink)}
+.note{color:var(--mut);font-size:14px}
+.alt{background:var(--well)}
+.grid6{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.grid6>div{scroll-snap-align:start}
+.grid6 img{background:var(--bg);margin-bottom:6px}
+.grid6 h3{font-size:20px;display:flex;gap:6px;align-items:baseline}
+.grid6 .who{font:500 13px Barlow,sans-serif;color:var(--mut)}
+.grid6 p{font-size:14px;margin:4px 0}
+.win{outline:3px solid var(--red);outline-offset:-3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;color:var(--mut);border-bottom:2px solid var(--ink)}
+tbody td{font-variant-numeric:tabular-nums}
+td.best{color:var(--red);font-weight:700}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px}
+.card .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--well)}
+.card .pair img{width:100%;aspect-ratio:3/2;object-fit:contain;cursor:zoom-in}
+.card h3{margin:12px 0 4px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.card h3 small{font:500 14px Barlow,sans-serif;color:var(--mut)}
+.m{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mut)}
+.m b{color:var(--ink);font-weight:600}
+.card details{margin-top:6px;font-size:14px}
+.card details img{margin-top:6px;cursor:zoom-in}
+summary{cursor:pointer;color:var(--red);font-weight:600;min-height:32px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:8px;max-width:70ch}
+.st{font-weight:700;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.part{color:var(--warn)}.st.no{color:var(--red)}
+dialog{border:0;padding:0;max-width:96vw;max-height:94vh;background:var(--bg)}
+dialog::backdrop{background:rgb(0 0 0/.8)}
+dialog img{max-height:86vh;width:auto;margin:auto}
+dialog button{font:600 16px Barlow,sans-serif;min-height:44px;width:100%;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+foot,footer{font-size:14px;color:var(--mut)}
+footer li{margin-bottom:4px}
+@media(max-width:860px){.head,.two{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.cmp{height:auto;aspect-ratio:4/3}}
+@media(prefers-reduced-motion:no-preference){.cmp .bar{transition:left .05s}}
+</style>
+</head>
+<body>
+<header class="band top">
+<div class="wrap">
+ <div class="head">
+  <div>
+   <h1>Спершу тип елемента, потім жорсткі правила стібка</h1>
+   <p class="lede">Друга ітерація спайка «зображення → стібки, схожі на ручні». Кожен елемент спершу отримує тип: кільце, смуга-сатин, заливка, градієнт, лінія, око. Далі стібки ставляться за детермінованими правилами, як в Ink/Stitch, без випадкових пасом. Фото й далі шиються шаровими пасмами, але очі вирізаються з шерсті й шиються сатином, а вуса йдуть звичайним run stitch поверх. Ціна — більше обрізків на пласких малюнках.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+ <div class="cmp" id="hero" style="--x:50%">
+  <img src="img/cat_vibrissae_photo.jpg" alt="Фото сірого кота">
+  <img class="ov" src="img/cat_hero_real.jpg" alt="Той самий кіт, вишитий нитками (рендер)">
+  <input type="range" id="heroX" min="0" max="100" value="50" aria-label="Порівняння фото і вишивки">
+  <div class="bar"></div>
+  <span class="tag" style="left:10px">Фото</span><span class="tag" style="right:10px">Нитки, 120 × 80 мм</span>
+ </div>
+ <p class="note" style="margin-top:8px">Потягніть повзунок. Рендер читає лише файл стібків (.emb.svg): кожен стібок малюється як скручена нитка з тінню й відблиском.</p>
+</div>
+</header>
+
+<section class="band" id="types">
+<div class="wrap">
+ <h2>Типи елементів: було → стало</h2>
+ <p>Кожен фрагмент має три панелі: фото, попередня версія (гібрид) і нова. Ваше зауваження було таке: клини в кільцях, каша на стиках смуг, очі зроблені шерстю, вуса не виділені. Нижче ті самі місця після зміни.</p>
+ <div class="ba">
+  <figure><div class="lbl"><span>Фото</span><span>Було</span><span>Стало</span></div><img src="img/ba_rings.jpg" alt="Кільця мішені: фото, стара версія з клинами, нова з рівним радіальним сатином" loading="lazy" data-z><figcaption><b>Кільце</b> — сатин з двома рейками (зовнішній і внутрішній контур) і поперечками від центру отвору. Лінії вийняті з кілець, кільце під ними добудоване, тому воно не рветься на шматки.</figcaption></figure>
+  <figure><div class="lbl"><span>Фото</span><span>Було</span><span>Стало</span></div><img src="img/ba_bars.jpg" alt="Зелені смуги і градієнтне коло: фото, стара версія з віялами на кінцях, нова з рівними смугами і концентричною заливкою" loading="lazy" data-z><figcaption><b>Смуга і градієнт</b> — смуга шиється одним сатином уздовж осі, кінці прямі (без віял від кутів скелета). Радіальний градієнт заповнено концентричними рядами, по одному відтінку на кільце.</figcaption></figure>
+  <figure><div class="lbl"><span>Фото</span><span>Було</span><span>Стало</span></div><img src="img/ba_eye.jpg" alt="Око кота: фото, стара версія з пасмами шерсті, нова з радіальним сатином райдужки і зіницею" loading="lazy" data-z><figcaption><b>Око</b> знаходиться за локальним контрастом кольору без детектора очей. Воно вирізається з шерсті, райдужка шиється радіальним сатином навколо зіниці, зіниця — окремим сатином. Нитки ока не діляться з шерстю, тож переходів через райдужку немає.</figcaption></figure>
+  <figure><div class="lbl"><span>Фото</span><span>Було</span><span>Стало</span></div><img src="img/ba_whisk.jpg" alt="Вуса кота: фото, стара версія з bean під шерстю, нова з run stitch поверх" loading="lazy" data-z><figcaption><b>Лінія на фото</b> — run stitch від кореня до кінчика й назад, власною ниткою, останньою, поверх шерсті. На пласкому малюнку лінія — bean stitch.</figcaption></figure>
+ </div>
+ <div class="tm">
+  <figure><img src="img/types_shapes.jpg" alt="Карта типів для фігур: заливки синім, градієнт фіолетовим, смуги-сатин жовтим, кільця помаранчевим, лінії чорним" loading="lazy" data-z><figcaption>Карта типів, фігури. Тип визначає геометрія: ширина, отвір, видовженість, розкид кольору.</figcaption></figure>
+  <figure><img src="img/types_illustration.jpg" alt="Карта типів для ілюстрації" loading="lazy" data-z><figcaption>Карта типів, ілюстрація.</figcaption></figure>
+ </div>
+ <h3 style="margin:28px 0 8px">Правила за типом</h3>
+ <div class="scroll"><table id="trules"></table></div>
+</div>
+</section>
+
+<section class="band alt" id="tournament">
+<div class="wrap">
+ <h2>Попередній раунд: шість підходів на одному коті й одному обличчі</h2>
+ <p>Контроль — попередня версія, де кожен колір палітри шився окремою областю. Решта змішують нитки шарами. «Власний» придумав і написав Gemini 4 Neon через agy; цифри перераховані окремо. Шостий кандидат (одна неперервна лінія на колір) не стартував: запуск agy без підтверджень заблокувала перевірка дозволів.</p>
+ <div class="grid6" id="g6"></div>
+ <h3 style="margin:28px 0 8px">Метрика на чотирьох зображеннях</h3>
+ <p class="note">ΔE — середня різниця кольору між пласким рендером стібків і фото після розмиття на 1 мм, менше краще. Деталі — кореляція дрібних перепадів яскравості (0.6–3 мм), більше краще. Фігури йдуть шляхом для плаского малюнка, тому всі однакові.</p>
+ <div class="scroll"><table id="tt"></table></div>
+</div>
+</section>
+
+<section class="band" id="gallery">
+<div class="wrap">
+ <h2>Галерея: 10 зображень, нова версія</h2>
+ <p>Ширина вишивки 120 мм. Зліва фото, справа рендер ниток; натисніть на зображення, щоб збільшити. Тканину обрано за яскравістю фону фото.</p>
+ <div class="gal" id="gal"></div>
+</div>
+</section>
+
+<section class="band alt" id="how">
+<div class="wrap two">
+ <div>
+  <h2>Як працює зараз</h2>
+  <ul>
+   <li><b>Тип зображення.</b> Маска об'єкта за кольором фону. Плаский малюнок іде шляхом типізованих об'єктів, фото — шаровим.</li>
+   <li><b>Об'єкти пласкої графіки.</b> Межі за градієнтом кольору (watershed). Сусідні майже однакові кольори зливаються, тому плавний градієнт — один об'єкт. Тонкі лінії виймаються першими, а об'єкт під ними добудовується.</li>
+   <li><b>Тип.</b> Лінія (до 1.3 мм), кільце (один отвір, рівна ширина до 7 мм), сатин (видовжена рівна смуга), крапка, градієнт, заливка.</li>
+   <li><b>Фото.</b> Основа — ґратка пасом за течією, колір дифузією помилки. Очі знаходяться як компактні плями з ядром (райдужка навколо зіниці), вирізаються з основи й шиються сатином. Вуса — run stitch поверх.</li>
+   <li><b>Маршрут.</b> Кожен колір — один блок. Переходи йдуть під ще не вишитими стібками.</li>
+   <li><b>Компенсація натягу</b> росте з площею: 0.1 + 0.015·√площа, у межах 0.1–0.6 мм. Для кільця вона йде лише назовні, щоб не залити отвір.</li>
+</ul>
+ </div>
+ <div>
+  <h2>Машинні правила</h2>
+  <div class="scroll"><table id="rules"></table></div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="next">
+<div class="wrap two">
+ <div>
+  <h2>Що ще не так</h2>
+  <ul>
+   <li><b>Обрізки на пласкому.</b> На ілюстрації їх 30 (було 10), на фігурах 21 (було 18). Заливка ріжеться на секції там, де кінці рядів стрибають, і кожна секція коштує обрізку. Потрібен маршрутизатор заливки як в Ink/Stitch: граф рядів і контуру, обхід Ейлера.</li>
+   <li><b>Носи й роти.</b> Пласкі плями без ядра лишились у шерсті. Серед таких плям тіні пелюсток і відблиски волосся траплялись так само часто, як носи.</li>
+   <li><b>Складні очі.</b> Око хаскі (шерсть, темна облямівка, блакитна райдужка) і око дівчинки (шкіра, білок, райдужка) складаються з кількох шарів. Вони поки йдуть шерстю.</li>
+   <li><b>Зіниці</b> трохи коротші, ніж на фото. Відблиски менші за 0.3 мм² губляться.</li>
+   <li><b>Вуса.</b> Знайдено 16 відрізків, частину вусів пропущено.</li>
+   <li><b>Градієнт концентричними рядами</b> місцями показує тканину між рядами.</li>
+   <li><b>Шерсть</b> і далі стохастична (так задумано). Сітка видимих переходів і нашарування 6–7 нікуди не ділись.</li>
+</ul>
+ </div>
+ <div>
+  <h2>Наступні кроки</h2>
+  <ul>
+   <li>Маршрутизатор татамі як в Ink/Stitch: обрізки пласкої графіки має повернути до ~10.</li>
+   <li>Розкладати складне око на шари: облямівка (run/сатин), білок, райдужка, зіниця, відблиск.</li>
+   <li>Відрізняти пласку пляму (ніс) від тіні: за різкістю межі й формою, а не лише за контрастом.</li>
+   <li>Краща детекція тонких ліній на фото (усі вуса).</li>
+   <li>Порт на Dart: усе на numpy-рівні, крім watershed, скелетизації й GrabCut.</li>
+   <li>Пробний вишив на машині: DST/PES лежать у <code>spike/hand_stitch/gallery/files/</code>.</li>
+</ul>
+ </div>
+</div>
+</section>
+
+<footer class="band alt">
+<div class="wrap">
+ <h3 style="margin-bottom:8px">Джерела фото (Wikimedia Commons)</h3>
+ <ul id="attr"></ul>
+ <p style="margin-top:12px">Фігури та ілюстрація намальовані спайком. Рендер ниток — власний, у дусі «realistic view» Embird. Дані: <code>spike/hand_stitch/gallery/results.json</code>, згенеровано 7 грудня 2026.</p>
+</div>
+</footer>
+
+<dialog id="dlg"><img id="dlgImg" alt=""><button id="dlgX" type="button">Закрити</button></dialog>
+
+<script>
+{
+const NAMES={cat_vibrissae:'Сірий кіт',husky:'Хаскі',man:'Чоловік',girl:'Дівчинка',macaw:'Ара',rose:'Троянда',butterfly:'Метелик',sunflower:'Соняшник',shapes:'Геометричні фігури',illustration:'Ілюстрація'};
+const KIND={shapes:'плаский шлях',illustration:'плаский шлях'};
+const G=[{"n":"cat_vibrissae","fab":"light","s":94.6,"de":4.23,"dc":0.702,"c":11,"t":8,"st":15454,"sh":0.894,"sk":7,"w":"120x80","med":1.98,"mx":6.83,"vis":1319},{"n":"husky","fab":"dark","s":244.5,"de":4.26,"dc":0.909,"c":11,"t":9,"st":26150,"sh":0.892,"sk":7,"w":"120x112","med":1.75,"mx":5.66,"vis":1377},{"n":"man","fab":"light","s":71.6,"de":5.5,"dc":0.888,"c":9,"t":7,"st":9991,"sh":0.905,"sk":6,"w":"120x80","med":1.97,"mx":5.61,"vis":574},{"n":"girl","fab":"dark","s":80.8,"de":4.43,"dc":0.766,"c":11,"t":2,"st":12264,"sh":0.896,"sk":6,"w":"120x80","med":1.97,"mx":5.82,"vis":420},{"n":"macaw","fab":"dark","s":186.2,"de":6.42,"dc":0.818,"c":12,"t":4,"st":22246,"sh":0.893,"sk":6,"w":"120x180","med":1.96,"mx":5.74,"vis":605},{"n":"rose","fab":"light","s":81.8,"de":22.24,"dc":0.493,"c":11,"t":4,"st":10026,"sh":0.875,"sk":6,"w":"120x80","med":1.8,"mx":5.59,"vis":247},{"n":"butterfly","fab":"dark","s":49.5,"de":6.85,"dc":0.839,"c":10,"t":3,"st":5308,"sh":0.883,"sk":7,"w":"120x80","med":1.79,"mx":5.46,"vis":161},{"n":"sunflower","fab":"dark","s":124.7,"de":9.88,"dc":0.802,"c":12,"t":14,"st":14437,"sh":0.883,"sk":7,"w":"120x90","med":1.75,"mx":5.88,"vis":470},{"n":"shapes","fab":"dark","s":14.2,"de":6.27,"dc":0.894,"c":8,"t":21,"st":5066,"sh":0.944,"sk":6,"w":"120x90","med":3.01,"mx":4.71,"vis":0},{"n":"illustration","fab":"dark","s":15.7,"de":3.5,"dc":0.821,"c":7,"t":30,"st":10651,"sh":0.911,"sk":4,"w":"120x90","med":3.5,"mx":4.53,"vis":0}];
+const T={"control":[[8.68,0.407,16,11],[8.96,0.757,6,10],[11.7,0.407,8,9],[6.96,0.885,18,8]],"sfumato":[[5.05,0.611,3,6],[5.32,0.832,8,6],[7.66,0.753,9,6],[6.96,0.885,18,8]],"layered":[[4.97,0.693,8,10],[4.95,0.893,1,8],[7.22,0.769,5,9],[6.96,0.885,18,8]],"strokes":[[4.36,0.744,9,6],[4.91,0.892,5,7],[7.02,0.784,7,7],[6.96,0.885,18,8]],"invent":[[5.96,0.66,13,8],[4.33,0.884,14,7],[5.71,0.836,14,7],[6.9,0.889,18,8]],"hybrid":[[4.03,0.777,1,6],[4.05,0.918,5,6],[6.28,0.815,4,6],[6.96,0.885,18,8]]};
+const IMGS=['cat_vibrissae','man','macaw','shapes'];
+const C=[
+ {k:'control',t:'Контроль',w:'попередня версія',d:'Одна область на колір. Чисті вуса, але плями з різкими межами.'},
+ {k:'sfumato',t:'Сфумато',w:'Claude',d:'Пари ниток, контурні лінії з дизеринґом по рядках. Найменше обрізків на коті, але лінії «топографічні», не за шерстю.'},
+ {k:'layered',t:'Шарові пасма',w:'Claude',d:'Ґратка пасом за течією, колір дифузією помилки. Найприродніша фактура; багато переходів, нашарування до 10.'},
+ {k:'strokes',t:'Мазки за помилкою',w:'Claude',d:'Мазки там, де найбільша помилка. Найкращий ΔE на коті, чіткі очі; місцями пласкі плями.'},
+ {k:'invent',t:'Власний',w:'Gemini 4 Neon',d:'Оптичне змішування двох ниток, стрічки «бустрофедон». Найкращий ΔE на обличчі й ара, але переходи читаються як каракулі.'},
+ {k:'hybrid',t:'Гібрид',w:'шари + мазки',d:'Основа з шарових пасом, верх і маршрут з мазків. Найменше обрізків і нашарування разом.'}];
+const f2=v=>v.toFixed(2),f1=v=>v.toFixed(1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const photo=G.filter(g=>!KIND[g.n]);
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const ctrlPhoto=avg([8.68,8.96,11.7]),hybPhoto=avg(['cat_vibrissae','man','macaw'].map(n=>G.find(g=>g.n===n).de));
+document.getElementById('figs').innerHTML=[
+ ['<s>'+f1(ctrlPhoto)+' →</s>'+f1(hybPhoto),'ΔE кольору на кота, обличчя й ара (контроль → зараз)'],
+ [Math.min(...G.map(g=>g.t))+'–'+Math.max(...G.map(g=>g.t)),'обрізків на дизайн (фото 2–14, пласке 21–30)'],
+ [Math.min(...G.map(g=>g.c))+'–'+Math.max(...G.map(g=>g.c)),'кольорів, залежно від зображення'],
+ ['1.75–3.5 мм','медіана стібка; максимум 7.0 мм']
+].map(([b,s])=>`<div class="fg"><b>${b}</b><span>${s}</span></div>`).join('');
+const hero=document.getElementById('hero'),hx=document.getElementById('heroX');
+hx.addEventListener('input',()=>hero.style.setProperty('--x',hx.value+'%'));
+document.getElementById('g6').innerHTML=C.map(c=>`<div><img class="${c.k==='hybrid'?'win':''}" src="cmp/cat_vibrissae_${c.k}.jpg" alt="${esc(c.t)}: кіт" loading="lazy" data-z><img class="${c.k==='hybrid'?'win':''}" src="cmp/man_${c.k}.jpg" alt="${esc(c.t)}: обличчя" loading="lazy" data-z><h3>${esc(c.t)} <span class="who">${esc(c.w)}</span></h3><p>${esc(c.d)}</p></div>`).join('');
+const keys=Object.keys(T);
+let th='<thead><tr><th>Зображення</th><th>Метрика</th>'+C.map(c=>`<th>${esc(c.t)}</th>`).join('')+'</tr></thead><tbody>';
+IMGS.forEach((im,i)=>{
+ [['ΔE',0,'min',f2],['Деталі',1,'max',f2],['Обрізки',2,'min',v=>v],['Нашарування',3,'min',v=>v]].forEach(([lab,j,dir,fmt],r)=>{
+  const vals=C.map(c=>T[c.k][i][j]);const best=dir==='min'?Math.min(...vals):Math.max(...vals);const tie=vals.every(v=>v===vals[0]);
+  th+=`<tr><td>${r===0?esc(NAMES[im]):''}</td><td>${lab}</td>`+vals.map(v=>`<td class="${!tie&&v===best?'best':''}">${fmt(v)}</td>`).join('')+'</tr>';
+ });
+});
+document.getElementById('tt').innerHTML=th+'</tbody>';
+document.getElementById('gal').innerHTML=G.map(g=>`<article class="card">
+ <div class="pair"><img src="img/${g.n}_photo.jpg" alt="Фото: ${esc(NAMES[g.n])}" loading="lazy" data-z><img src="img/${g.n}_real.jpg" alt="Вишивка: ${esc(NAMES[g.n])}" loading="lazy" data-z></div>
+ <h3>${esc(NAMES[g.n])} <small>${g.w.replace('x',' × ')} мм · ${g.fab==='dark'?'темна':'світла'} тканина${KIND[g.n]?' · '+KIND[g.n]:''}</small></h3>
+ <div class="m"><span>ΔE <b>${f2(g.de)}</b></span><span>деталі <b>${f2(g.dc)}</b></span><span>кольорів <b>${g.c}</b></span><span>обрізків <b>${g.t}</b></span><span>стібків <b>${g.st.toLocaleString('uk-UA')}</b></span><span>1–5 мм <b>${Math.round(g.sh*100)} %</b></span><span>нашарування <b>${g.sk}</b></span><span>видимі переходи <b>${f1(g.vis/1000)} м</b></span><span>час <b>${Math.round(g.s)} с</b></span></div>
+ <details><summary>Збільшений фрагмент ниток</summary><img src="img/${g.n}_zoom.jpg" alt="Фрагмент ниток: ${esc(NAMES[g.n])}" loading="lazy" data-z></details>
+</article>`).join('');
+const TR=[
+ ['Кільце','сатин: зовнішня і внутрішня рейки, поперечки з центру отвору','крок 0.4 мм упоперек попередньої поперечки (правило Ink/Stitch), вкорочення 15 % там, де точки рейки ближчі за 0.25 мм; компенсація лише назовні; підшиття центральною лінією від 1.5 мм'],
+ ['Смуга (сатин)','одна вісь на об\'єкт, рейки за нормалями','звужені кінці осі відкидаються й продовжуються прямо до краю; підшиття контуром від 4 мм'],
+ ['Заливка','татамі','паралельні ряди 0.4 мм під одним кутом; секція ріжеться, де кінець ряду стрибає більше ніж на 0.8 мм'],
+ ['Градієнт','татамі на відтінок або концентричні ряди','відтінок з отвором (радіальний градієнт) — зсуви контуру всередину через 0.35 мм'],
+ ['Лінія','bean (пласке) / run (фото)','крок до 2.5 мм, відхилення від осі до 0.15 мм; на фото: корінь → кінчик → корінь, власна нитка, поверх'],
+ ['Око (фото)','радіальний сатин + сатин зіниці','компактна пляма з темним або світлим ядром далеко від краю; колір — 75-й перцентиль L; нитки не спільні з шерстю'],
+ ['Шерсть / текстура','шарові пасма','стохастичні за задумом: ґратка 0.4 мм за полем напрямків, колір дифузією помилки']];
+document.getElementById('trules').innerHTML='<thead><tr><th>Тип</th><th style="text-align:left">Стібок</th><th style="text-align:left">Правило</th></tr></thead><tbody>'+TR.map(([a,b,c])=>`<tr><td>${esc(a)}</td><td style="white-space:normal;text-align:left">${esc(b)}</td><td style="white-space:normal;text-align:left">${esc(c)}</td></tr>`).join('')+'</tbody>';
+const R=[
+ ['Кожен колір — один блок','ok','так, перевірено в коді'],
+ ['Мало обрізків','part','2–14 на фото, 21–30 на пласкому (регрес)'],
+ ['Кількість кольорів від зображення','ok','7–12'],
+ ['Компенсація натягу росте з площею','ok','0.1–0.6 мм за формулою'],
+ ['Стібок 0.5–12.1 мм','ok','макс. 7.0 мм, коротших за 0.5 немає'],
+ ['Оптимум 1–5 мм','part','88–94 % стібків'],
+ ['До ~2 повних шарів','no','stack_p99 4–7'],
+ ['Переходи сховані','part','2–3 % непокриті; видима павутинка'],
+ ['Фон не вишивається','part','маска інколи лишає шматки фону']];
+document.getElementById('rules').innerHTML='<thead><tr><th>Правило</th><th>Стан</th><th>Цифри</th></tr></thead><tbody>'+R.map(([a,s,c])=>`<tr><td style="white-space:normal">${a}</td><td><span class="st ${s}">${{ok:'виконано',part:'частково',no:'ні'}[s]}</span></td><td style="white-space:normal;text-align:left">${c}</td></tr>`).join('')+'</tbody>';
+const A=[['Сірий кіт','CatVibrissaeFullFace.JPG','CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:CatVibrissaeFullFace.JPG'],['Хаскі','bluesbby, Siberian Husky','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Siberian_Husky_%286163026231%29.jpg'],['Чоловік','William Stitt, Face portrait','CC0','https://commons.wikimedia.org/wiki/File:Face_portrait_%28Unsplash%29.jpg'],['Дівчинка','Thacreations, Close up of an Indian child girl','CC0','https://commons.wikimedia.org/wiki/File:Close_up_of_an_Indian_child_girl.jpg'],['Ара','Amaury Laporte, Blue and Gold Macaw','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Blue_and_Gold_Macaw_Head_Close-Up_1.jpg'],['Троянда','t-mizo, Red Rose with Water drops','CC BY 2.0','https://commons.wikimedia.org/wiki/File:Red_Rose_with_Water_drops.jpg'],['Метелик','TausifAlHossain, Peacock Pansy Butterfly','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Peacock_Pansy_Butterfly_Macro_Bangladesh.jpg'],['Соняшник','Alan Levine, Sunflower close-up','CC0','https://commons.wikimedia.org/wiki/File:Sunflower_close-up15.jpg']];
+document.getElementById('attr').innerHTML=A.map(([n,t,l,u])=>`<li>${esc(n)}: <a href="${u}">${esc(t)}</a>, ${l}</li>`).join('');
+const dlg=document.getElementById('dlg'),di=document.getElementById('dlgImg');
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-z]');if(!im)return;di.src=im.src;di.alt=im.alt;try{dlg.showModal()}catch(_){}});
+document.getElementById('dlgX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+}
+</script>
+</body>
+</html>

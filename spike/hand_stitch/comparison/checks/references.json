@@ -1,0 +1,106 @@
+{
+  "dataset": "nobg/UHRSD",
+  "revision": "9523f302830c84a6ddfc7f7500d461afd0106234",
+  "shards": {
+    "3": {
+      "path": "data/test-00003-of-00010.parquet",
+      "sha256": "0579898a8a6a1f0da0a4d0bfa979df10f73b04319cee6a515d77db5caea4d138",
+      "bytes": 419749184
+    },
+    "2": {
+      "path": "data/test-00002-of-00010.parquet",
+      "sha256": "0bf393ac2944da748696099daa7349164bec5358d2ec3982efb5c342bf2c0f98",
+      "bytes": 428932447
+    },
+    "5": {
+      "path": "data/test-00005-of-00010.parquet",
+      "sha256": "e02b17bcbc96653b787e7cbee016c4b1443e2920bf87336fbdcf0b88123183d6",
+      "bytes": 461129776
+    },
+    "1": {
+      "path": "data/test-00001-of-00010.parquet",
+      "sha256": "a5826e65e7cb7ca0583a95e16e19ceb425d6e4c147edfd2984761f208f5d71ae",
+      "bytes": 472180883
+    }
+  },
+  "subjects": {
+    "rooster": {
+      "id": "0323",
+      "shard": 3,
+      "row": 26,
+      "photo_sha256": "c98cee3fb2faf70b6a25b4c247bd947afa96690d4d5f570b1a17b4f688571bb9",
+      "mask_sha256": "109df2b5f33aa92263cef4c1080da4009812b71bc706782ac2ede1cd4b95039c",
+      "website": {
+        "meta.json": "61259d40febfdea5c22c0482d1da0c2d202181fadf318d6d936866957cbb5894",
+        "height.png": "246dc6338298c0133b14093773b0d522b2d583389f9217a2a38dc1b42e9bfab1",
+        "atoms.png": "81ee34e72acdfe616730f832374dad2de17177aa7a3febecf6e24423fc631ca7",
+        "render.jpg": "336c3cb2c57f418ee01157faf9a8ee607e35b3e99aa5e27c2d064bfd9a9d1e4b"
+      }
+    },
+    "monarch": {
+      "id": "0296",
+      "shard": 2,
+      "row": 98,
+      "photo_sha256": "1a31cfc142ff742dbbe7ef24b89b99a87127a20d3c145b90a69fd460ef2a79ea",
+      "mask_sha256": "1467505cba309b3a73b3c9f81f006adbd96e53f32e4d352eb2dd4ba9c94bb9aa",
+      "website": {
+        "meta.json": "9564c4d094d1bd3dce0f3a28df2c29a511dd27e8feff55390a2b2c458ab13b37",
+        "height.png": "1e1b36f87db5f931eefe2b899bc1811569c339780da9e43f57ddafa99fbfdbcd",
+        "atoms.png": "e7c925b47a8f5766b46d9dd40f820c00342591a6dde24ed03b68dc1da5e53d3d",
+        "render.jpg": "289e0200ac0e930f5657cb087a66365101af45f39b640b5f15905a6668e70b12"
+      }
+    },
+    "dog": {
+      "id": "0578",
+      "shard": 5,
+      "row": 83,
+      "photo_sha256": "3d02c27b2e2d47f443a7b6645383a59afafbb85f9f7e60a670878e80c1152609",
+      "mask_sha256": "2ecb91460cc7a601830f70b545d17132b80de6be1940c4b7aee292bc85801225",
+      "website": {
+        "meta.json": "ae1760068366fff125e6b09bc5c97119be6844a9fc4fcdf3b5054691c6a9311e",
+        "height.png": "076d1cdfc09d9c80a769b8624b1bb524bc6ccfb2029ea0614981b2d04dcae3a5",
+        "atoms.png": "faacc2b5d26245043a68f1e48b13fa7b81576ceac97e6d6131ca2347a702c524",
+        "render.jpg": "d025fd0600804ece753457348717301968aac60a51f63010643d500c0e9eaef7"
+      }
+    },
+    "fish": {
+      "id": "0161",
+      "shard": 1,
+      "row": 62,
+      "photo_sha256": "9a7f6687e3a10978f911a6173a1aaa8548a337ff94a976d91116726769d5fae6",
+      "mask_sha256": "53199d7393e4d18756747792c50d65d6c10d809b2aa640fd50014bc34d6d17ec",
+      "website": {
+        "meta.json": "c801774093bb5f371151fc9d7fb228d692d735f1c84990640e6be3b78416667f",
+        "height.png": "4a2bd11c533736e185043016900958e9eadc3ce1d7bd7ceb7b198c6d5a40ef6d",
+        "atoms.png": "13f5927fdc9e832e994e094289ede90be80b1eb2d6638037aca5986a4a2ad40c",
+        "render.jpg": "456b7ba983ae61a6bc3c542e4ea6abe2f187a882c25525c6c496fb224d0800b5"
+      }
+    },
+    "bananas": {
+      "id": "0381",
+      "shard": 3,
+      "row": 84,
+      "photo_sha256": "e5e018b576316f8288acdd15787289a9ef136697eb87691148d9c846521b82a7",
+      "mask_sha256": "f6d51efcf721a2c382d34f131c687fbdfa188454154d16ffcf416984d36ae316",
+      "website": {
+        "meta.json": "f264ae59f51386243dcbb8ff762b90e514b563cbf85494a807e059766a74faf9",
+        "height.png": "06e70040691a33c95770229152ee09f2d0d11d66bf0a8624055ca250ee0b0c70",
+        "atoms.png": "7a836258974a555edaf8a16b7f26376d9c5165fdc8f51c2c5904d19da8eb66bb",
+        "render.jpg": "52e7685595073d4ac608ea1040db5baacfd3ece97d1dd34b109de9efa16ae77e"
+      }
+    },
+    "mouse": {
+      "id": "0335",
+      "shard": 3,
+      "row": 38,
+      "photo_sha256": "8392f46c60068ece89a99ae151984fa9fcb5cfaef95d70a068d26849597db929",
+      "mask_sha256": "b6b2f441938c200cbb9d287ab3a0f813ab86a30e046dd4cdafb6735b82376eeb",
+      "website": {
+        "meta.json": "9d51819d8a34edde39f37af3f247d8e99518ee560bc1c9a659d117a855d1cbbd",
+        "height.png": "906621358997d256e9bdb24663f6cd37dcc99470e078bd182a053a768fbd8400",
+        "atoms.png": "1932afb99fb0f363ec4492300f9021312cb319393badd1c6b8cd2263e17e9f4f",
+        "render.jpg": "8bb5052b06259e361b6dd6234f975f1788c42f2d5dc5719ca0e974509c27a512"
+      }
+    }
+  }
+}
